@@ -601,3 +601,11 @@ a.ft-sister:hover { border-color: var(--brand); border-left-color: var(--brand-2
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ============ GUI misollari: haqiqiy oyna rasmlari ============ */
+.gui-shot { margin: 14px 0 26px; padding: 16px 18px 20px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius); }
+.gui-shot figcaption { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ink-2); margin-bottom: 14px; }
+.gui-shot figcaption small { font-weight: 400; color: var(--muted); }
+.gui-shot-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px var(--ok-soft); }
+.gui-shot-row { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+.gui-shot img { display: block; max-width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-lg); background: #fff; }

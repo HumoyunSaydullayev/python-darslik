@@ -353,6 +353,16 @@ print("Ketdik! 🚀")`;
       exWrap.appendChild(PyEditor.create(dedent(c), {
         run: !norun, file: ls.file || 'main.py', stdin: ls.stdin
       }));
+      var shots = norun && window.GUI_SHOTS && GUI_SHOTS[ch.n + '-' + l + '-' + i];
+      if (shots && shots.length) {
+        var fig = document.createElement('figure');
+        fig.className = 'gui-shot';
+        fig.innerHTML = '<figcaption><span class="gui-shot-dot"></span>Natija: dastur oynasi <small>(Windows 11 da işga tuşirilgan)</small></figcaption>' +
+          '<div class="gui-shot-row">' + shots.map(function (s) {
+            return '<img src="' + s.src + '" width="' + s.w + '" height="' + s.h + '" loading="lazy" alt="' + esc(ls.t) + ' — dastur oynasi">';
+          }).join('') + '</div>';
+        exWrap.appendChild(fig);
+      }
     });
 
     if (ls.check) page.querySelector('.check-slot').appendChild(miniCheck(ls.check, function () { markDone(ch.n, l); refreshDone(); }));
