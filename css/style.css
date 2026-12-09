@@ -543,7 +543,8 @@ pre.code-static {
 @keyframes fall { to { transform: translateY(105vh) rotate(720deg); opacity: .9; } }
 
 .footer { margin-top: 70px; padding-top: 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 1.6; }
-.ft-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 32px; }
+.ft-grid { display: grid; grid-template-columns: 1.2fr 1fr; grid-template-areas: "about contact" "ch ch"; gap: 32px 40px; }
+.ft-about { grid-area: about; } .ft-contact-col { grid-area: contact; } .ft-ch { grid-area: ch; padding-top: 22px; border-top: 1px dashed var(--line); }
 .ft-brand { font-family: var(--display); font-size: 20px; letter-spacing: -.02em; color: var(--ink); }
 .ft-brand b { color: var(--brand); }
 .ft-brand:hover { text-decoration: none; }
@@ -560,8 +561,7 @@ a.ft-sister:hover { border-color: var(--brand); border-left-color: var(--brand-2
 .ft-sister.is-soon { opacity: .8; }
 .ft-sister-mark { flex: none; width: 36px; height: 36px; border-radius: 9px; background: #6d4bc2; color: #fff; display: grid; place-items: center; font: 700 12px var(--mono); }
 .ft-bottom { margin-top: 24px; padding-top: 14px; border-top: 1px dashed var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 13px; }
-@media (max-width: 760px) { .ft-grid { grid-template-columns: 1fr 1fr; gap: 20px; } .ft-about { grid-column: 1 / -1; } }
-@media (max-width: 460px) { .ft-grid { grid-template-columns: 1fr; } .ft-grid > div:last-child h4 { display: none; } }
+@media (max-width: 760px) { .ft-grid { grid-template-columns: 1fr; grid-template-areas: "about" "contact" "ch"; } }
 
 /* ============ Responsive ============ */
 @media (max-width: 1100px) {
@@ -611,3 +611,16 @@ a.ft-sister:hover { border-color: var(--brand); border-left-color: var(--brand-2
 .gui-shot img { display: block; max-width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-lg); background: #fff; }
 
 .ft-sisters { display: grid; gap: 10px; max-width: 380px; }
+
+/* Footer: muallif va boğlaniş (C / DS darsliklari bilan bir xil) */
+.ft-author { margin: 14px 0 0; font-family: var(--display); font-size: 21px; color: var(--ink); }
+.ft-about p.ft-org { margin: -6px 0 18px; font-weight: 600; color: var(--ink); font-size: 13.5px; }
+.ft-chapters { columns: 3; column-gap: 32px; }
+.ft-chapters li { break-inside: avoid; }
+.ft-contact-desc { margin: 0 0 14px; }
+.ft-contacts { display: grid; gap: 10px; }
+.ft-contact { display: flex; align-items: center; gap: 12px; padding: 11px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--ink); font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
+.ft-contact svg { flex: none; }
+a.ft-contact:hover { border-color: var(--brand); color: var(--brand); text-decoration: none; }
+@media (max-width: 900px) { .ft-chapters { columns: 2; } }
+@media (max-width: 520px) { .ft-chapters { columns: 1; } }
