@@ -239,9 +239,36 @@ print("Ketdik! 🚀")`;
     return page;
   }
 
+  // C/C++ darsligi onlayn joylanganda manzilini şu yerga yozing (böş bölsa "tez orada" körinadi)
+  var C_SITE_URL = '';
+
   function footer() {
-    return '<footer class="footer"><span>Python Darslik · KIUT «Programming with Python» kursi asosida</span>' +
-      '<span>Natijalaringiz faqat şu brauzerda saqlanadi</span></footer>';
+    var half = Math.ceil(COURSE.length / 2);
+    function list(arr) {
+      return '<ul>' + arr.map(function (ch) {
+        return '<li><a href="#/ch/' + ch.n + '">' + String(ch.n).padStart(2, '0') + ' · ' + esc(ch.title) + '</a></li>';
+      }).join('') + '</ul>';
+    }
+    var sister = C_SITE_URL
+      ? '<a class="ft-sister" href="' + C_SITE_URL + '" target="_blank" rel="noopener">'
+      : '<div class="ft-sister is-soon">';
+    sister += '<span class="ft-sister-mark" aria-hidden="true">C++</span>' +
+      '<span><b>Programming I (C &amp; C++)' + (C_SITE_URL ? ' →' : '') + '</b>' +
+      '<small>' + (C_SITE_URL ? '21 modul, onlayn kompilyator va Quiz Arena' : 'Ikkinçi darslik — tez orada onlayn') + '</small></span>' +
+      (C_SITE_URL ? '</a>' : '</div>');
+    return '<footer class="footer">' +
+      '<div class="ft-grid">' +
+        '<div class="ft-about">' +
+          '<a class="ft-brand" href="#/">Python<b>Darslik</b></a>' +
+          '<p>KIUT «Programming with Python» kursi asosidagi interaktiv darslik: tuşunarli darslar, brauzerda işlaydigan kod va har bir bob uçun testlar.</p>' +
+          '<h4>Boşqa darsliklar</h4>' + sister +
+        '</div>' +
+        '<div><h4>Boblar</h4>' + list(COURSE.slice(0, half)) + '</div>' +
+        '<div><h4>&nbsp;</h4>' + list(COURSE.slice(half)) + '</div>' +
+      '</div>' +
+      '<div class="ft-bottom"><span>© 2026 Humoyun Saydullayev · Kimyo International University in Tashkent</span>' +
+      '<span>Natijalaringiz faqat şu brauzerda saqlanadi</span></div>' +
+      '</footer>';
   }
 
   /* ---------- Bob sahifasi ---------- */

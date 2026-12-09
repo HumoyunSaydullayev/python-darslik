@@ -542,7 +542,26 @@ pre.code-static {
 .confetti i { position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; animation: fall linear forwards; }
 @keyframes fall { to { transform: translateY(105vh) rotate(720deg); opacity: .9; } }
 
-.footer { margin-top: 70px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.footer { margin-top: 70px; padding-top: 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 1.6; }
+.ft-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 32px; }
+.ft-brand { font-family: var(--display); font-size: 20px; letter-spacing: -.02em; color: var(--ink); }
+.ft-brand b { color: var(--brand); }
+.ft-brand:hover { text-decoration: none; }
+.ft-about p { margin: 8px 0 18px; max-width: 42ch; }
+.footer h4 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink); font-family: var(--font); }
+.footer ul { list-style: none; margin: 0; padding: 0; }
+.footer li { margin: 3px 0; }
+.footer li a { color: var(--muted); }
+.footer li a:hover { color: var(--brand); }
+.ft-sister { display: flex; align-items: center; gap: 12px; padding: 11px 14px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--brand-2); border-radius: var(--radius-sm); color: var(--ink); max-width: 360px; }
+a.ft-sister:hover { border-color: var(--brand); border-left-color: var(--brand-2); text-decoration: none; }
+.ft-sister b { display: block; font-family: var(--display); font-size: 15px; }
+.ft-sister small { color: var(--muted); font-size: 13px; }
+.ft-sister.is-soon { opacity: .8; }
+.ft-sister-mark { flex: none; width: 36px; height: 36px; border-radius: 9px; background: #6d4bc2; color: #fff; display: grid; place-items: center; font: 700 12px var(--mono); }
+.ft-bottom { margin-top: 24px; padding-top: 14px; border-top: 1px dashed var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 13px; }
+@media (max-width: 760px) { .ft-grid { grid-template-columns: 1fr 1fr; gap: 20px; } .ft-about { grid-column: 1 / -1; } }
+@media (max-width: 460px) { .ft-grid { grid-template-columns: 1fr; } .ft-grid > div:last-child h4 { display: none; } }
 
 /* ============ Responsive ============ */
 @media (max-width: 1100px) {
