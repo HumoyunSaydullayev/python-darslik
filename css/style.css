@@ -609,3 +609,5 @@ a.ft-sister:hover { border-color: var(--brand); border-left-color: var(--brand-2
 .gui-shot-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px var(--ok-soft); }
 .gui-shot-row { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
 .gui-shot img { display: block; max-width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-lg); background: #fff; }
+
+.ft-sisters { display: grid; gap: 10px; max-width: 380px; }

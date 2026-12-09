@@ -239,8 +239,11 @@ print("Ketdik! 🚀")`;
     return page;
   }
 
-  // C/C++ darsligi onlayn joylanganda manzilini şu yerga yozing (böş bölsa "tez orada" körinadi)
-  var C_SITE_URL = 'https://kiut-programming.netlify.app/';
+  // Boşqa darsliklar (footer kartalari)
+  var SISTERS = [
+    { url: 'https://kiut-programming.netlify.app/', mark: 'C++', color: '#6d4bc2', title: 'Programming I (C &amp; C++)', sub: '21 modul, onlayn kompilyator va Quiz Arena' },
+    { url: 'https://dsa-learnvisualizer.netlify.app/', mark: 'DS', color: '#17895c', title: 'Data Structures &amp; Algorithms', sub: 'Tuzilmalar va algoritmlarning interaktiv vizualizatsiyasi' }
+  ];
 
   function footer() {
     var half = Math.ceil(COURSE.length / 2);
@@ -249,13 +252,11 @@ print("Ketdik! 🚀")`;
         return '<li><a href="#/ch/' + ch.n + '">' + String(ch.n).padStart(2, '0') + ' · ' + esc(ch.title) + '</a></li>';
       }).join('') + '</ul>';
     }
-    var sister = C_SITE_URL
-      ? '<a class="ft-sister" href="' + C_SITE_URL + '" target="_blank" rel="noopener">'
-      : '<div class="ft-sister is-soon">';
-    sister += '<span class="ft-sister-mark" aria-hidden="true">C++</span>' +
-      '<span><b>Programming I (C &amp; C++)' + (C_SITE_URL ? ' →' : '') + '</b>' +
-      '<small>' + (C_SITE_URL ? '21 modul, onlayn kompilyator va Quiz Arena' : 'Ikkinçi darslik — tez orada onlayn') + '</small></span>' +
-      (C_SITE_URL ? '</a>' : '</div>');
+    var sister = '<div class="ft-sisters">' + SISTERS.map(function (x) {
+      return '<a class="ft-sister" href="' + x.url + '" target="_blank" rel="noopener">' +
+        '<span class="ft-sister-mark" style="background:' + x.color + '" aria-hidden="true">' + x.mark + '</span>' +
+        '<span><b>' + x.title + ' →</b><small>' + x.sub + '</small></span></a>';
+    }).join('') + '</div>';
     return '<footer class="footer">' +
       '<div class="ft-grid">' +
         '<div class="ft-about">' +
