@@ -240,7 +240,7 @@ print("Ketdik! 🚀")`;
   }
 
   // C/C++ darsligi onlayn joylanganda manzilini şu yerga yozing (böş bölsa "tez orada" körinadi)
-  var C_SITE_URL = '';
+  var C_SITE_URL = 'https://kiut-programming.netlify.app/';
 
   function footer() {
     var half = Math.ceil(COURSE.length / 2);
