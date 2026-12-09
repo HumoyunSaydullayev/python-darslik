@@ -1,4 +1,4 @@
-# Saytni yangilaş: özgarişlarni GitHub'ga yuboradi, GitHub Pages avtomatik qayta joylaydi.
+﻿# Saytni yangilaş: özgarişlarni GitHub'ga yuboradi, GitHub Pages avtomatik qayta joylaydi.
 param([string]$Xabar = "Sayt yangilandi")
 
 Set-Location $PSScriptRoot
